@@ -1000,8 +1000,8 @@ def test_default_coordinate_system(generic_map):
 def test_coordinate_system_solar_x_solar_y(generic_map):
     generic_map.meta['ctype1'] = 'SOLAR-X'
     generic_map.meta['ctype2'] = 'SOLAR-Y'
-    with pytest.warns(SunpyDeprecationWarning, match="CTYPE1 value 'solar-x'/'solar_x' is deprecated") :
-        with pytest.warns(SunpyDeprecationWarning, match="CTYPE2 value 'solar-y'/'solar_y' is deprecated") :
+    with pytest.warns(SunpyDeprecationWarning, match=re.escape("CTYPE1 value 'solar-x'/'solar_x' is deprecated, use 'HPLN-TAN' instead.")) :
+        with pytest.warns(SunpyDeprecationWarning, match=re.escape("CTYPE2 value 'solar-y'/'solar_y' is deprecated, use 'HPLT-TAN' instead.")) :
             assert generic_map.coordinate_system == ('HPLN-TAN', 'HPLT-TAN')
 
 
